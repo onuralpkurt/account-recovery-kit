@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/account-recovery-kit/schema.json",
+  "title": "Offline recovery readiness checklist",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "accounts"],
+  "properties": {
+    "version": {"const": 1},
+    "accounts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "mfa_configured", "recovery_email_configured", "recovery_phone_configured", "backup_location_hint"],
+        "properties": {
+          "label": {"type": "string", "minLength": 1},
+          "mfa_configured": {"type": "boolean"},
+          "recovery_email_configured": {"type": "boolean"},
+          "recovery_phone_configured": {"type": "boolean"},
+          "backup_location_hint": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

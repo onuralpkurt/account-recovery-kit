@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "accounts": [
+    {
+      "label": "Synthetic email account",
+      "mfa_configured": true,
+      "recovery_email_configured": true,
+      "recovery_phone_configured": false,
+      "backup_location_hint": "fictional locked paper file"
+    }
+  ]
+}
