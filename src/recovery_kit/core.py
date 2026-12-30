@@ -47,7 +47,13 @@ def export_markdown(data,path):
     lines=["# Recovery readiness summary","","Backup-location hints are redacted. Do not store recovery codes or passwords here.",""]
     for a in data["accounts"]:
         lines += [f"## {a['label']}","",f"- MFA configured: {'yes' if a['mfa_configured'] else 'no'}",f"- Recovery email configured: {'yes' if a['recovery_email_configured'] else 'no'}",f"- Recovery phone configured: {'yes' if a['recovery_phone_configured'] else 'no'}",f"- Backup-location hint: {'[redacted]' if a['backup_location_hint'] else 'not recorded'}",""]
-    gaps=missing_paths(data); lines += ["## Missing recovery paths","", "No missing recovery email or phone status recorded." if not gaps else "| Account | Missing |\n|---|---|\n"+"\n".join(f"| {label.replace('|','\\|')} | {', '.join(missing)} |" for label,missing in gaps),""]
+    gaps=missing_paths(data)
+    rows=[]
+    for label,missing in gaps:
+        safe_label=label.replace("|","\\|")
+        rows.append("| {} | {} |".format(safe_label,", ".join(missing)))
+    summary="No missing recovery email or phone status recorded." if not gaps else "| Account | Missing |\n|---|---|\n"+"\n".join(rows)
+    lines += ["## Missing recovery paths","",summary,""]
     dest=Path(path).expanduser(); dest.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
     fd=os.open(dest,os.O_WRONLY|os.O_CREAT|os.O_TRUNC,0o600)
     with os.fdopen(fd,"w",encoding="utf-8") as f:f.write("\n".join(lines))
